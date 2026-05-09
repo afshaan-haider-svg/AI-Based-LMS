@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>📚 My Courses</h2>
+
+<div class="course-container">
+{% for c in courses %}
+    <div class="course-card">
+        <h3>{{ c[0] }}</h3>
+
+        {% if c[1] %}
+            <p class="marks">🎯 Marks: {{ c[1] }}</p>
+        {% else %}
+            <p class="marks">⏳ Not graded yet</p>
+        {% endif %}
+
+        {% if c[2] == 1 %}
+    <p style="color:lightgreen;">✅ Assignment Submitted</p>
+{% else %}
+    <p style="color:orange;">⏳ Not Submitted</p>
+{% endif %}
+
+    </div>
+{% endfor %}
+</div>
+{% endblock %}
+
+<style>
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.course-card {
+    background: #1e2a38;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.marks {
+    margin-top: 10px;
+    font-weight: bold;
+}
+</style>

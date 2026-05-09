@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Analytics 📊</h2>
+
+<p>Users: {{ users }}</p>
+<p>Courses: {{ courses }}</p>
+<p>Enrollments: {{ enrollments }}</p>
+
+<canvas id="myChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+var ctx = document.getElementById('myChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Users', 'Courses', 'Enrollments'],
+        datasets: [{
+            label: 'System Data',
+            data: [{{ users }}, {{ courses }}, {{ enrollments }}],
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Assignments 📄</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width:100%; text-align:center;">
+    <tr>
+        <th>Student</th>
+        <th>File</th>
+        <th>Marks</th>
+    </tr>
+
+    {% for d in data %}
+    <tr>
+        <!-- Student Name -->
+        <td>{{ d[0] }}</td>
+
+        <!-- File View -->
+        <td>
+            <a href="{{ url_for('static', filename='assignments/' + d[1]) }}" target="_blank">
+                📄 View File
+            </a>
+        </td>
+
+        <!-- Marks Form -->
+        <td>
+            <form method="POST"
+                  action="{{ url_for('add_marks', username=d[0], course_id=course_id) }}">
+
+                <input type="number"
+                       name="marks"
+                       placeholder="Enter marks"
+                       required
+                       style="width:80px;">
+
+                <button type="submit">
+                    Submit
+                </button>
+
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

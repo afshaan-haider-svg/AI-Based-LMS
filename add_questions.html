@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+    <h2>➕ Add Questions</h2>
+    <h3>{{ quiz[2] }}</h3>
+
+    <form method="POST" action="/add_question/{{ quiz[0] }}">
+
+        <input type="text" name="question" placeholder="Enter Question" required><br><br>
+
+        <input type="text" name="o1" placeholder="Option 1" required><br>
+        <input type="text" name="o2" placeholder="Option 2" required><br>
+        <input type="text" name="o3" placeholder="Option 3" required><br>
+        <input type="text" name="o4" placeholder="Option 4" required><br><br>
+
+        <label>Correct Option:</label>
+        <select name="correct">
+            <option value="1">Option 1</option>
+            <option value="2">Option 2</option>
+            <option value="3">Option 3</option>
+            <option value="4">Option 4</option>
+        </select><br><br>
+
+        <button type="submit">➕ Add Question</button>
+
+    </form>
+
+    <br><br>
+
+    <a href="/finish_quiz/{{ quiz[0] }}">
+        <button>✅ Finish Quiz</button>
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="chat-container">
+
+    <h2>🤖 LMS AI Chatbot</h2>
+
+    <div class="chat-box">
+        {% if response %}
+            <div class="bot-msg">🤖 {{ response }}</div>
+        {% else %}
+            <div class="bot-msg">Hello! Ask me anything about LMS 📚</div>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="chat-form">
+        <input type="text" name="msg" placeholder="Type your question..." required>
+        <button>Send</button>
+    </form>
+
+</div>
+
+<style>
+.chat-container {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.chat-box {
+    background: #596672;
+    padding: 15px;
+    min-height: 120px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+.bot-msg {
+    background: #0c365a;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 5px 0;
+}
+
+.chat-form input {
+    width: 70%;
+    padding: 10px;
+}
+
+.chat-form button {
+    padding: 10px 15px;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="quiz-container">
+
+    <h2 class="quiz-title">📝 Quiz</h2>
+
+    <!-- TIMER -->
+    <h3 class="timer">⏳ Time Left: <span id="timer">60</span>s</h3>
+
+   {% if role == 'admin' %}
+
+<h2>➕ Add Question</h2>
+
+<form method="POST" action="/add_question/{{ quiz_id }}">
+
+    <input type="text" name="question" placeholder="Question" required>
+
+    <input type="text" name="o1" placeholder="Option 1" required>
+    <input type="text" name="o2" placeholder="Option 2" required>
+    <input type="text" name="o3" placeholder="Option 3" required>
+    <input type="text" name="o4" placeholder="Option 4" required>
+
+    <input type="number" name="correct" placeholder="Correct (1-4)" required>
+
+    <button>Add Question</button>
+</form>
+
+<hr>
+
+{% endif %}
+
+    <form method="POST" id="quizForm">
+
+        {% for q in questions %}
+        <div class="question-card question">
+
+            <h3 class="question-text">
+                Q{{ loop.index }}. {{ q[2] }}
+            </h3>
+
+            <div class="options">
+
+    <label class="option-row">
+        <input type="radio" name="{{ q[0] }}" value="1">
+        {{ q[3] }}
+    </label>
+
+    <label class="option-row">
+        <input type="radio" name="{{ q[0] }}" value="2">
+        {{ q[4] }}
+    </label>
+
+    <label class="option-row">
+        <input type="radio" name="{{ q[0] }}" value="3">
+        {{ q[5] }}
+    </label>
+
+    <label class="option-row">
+        <input type="radio" name="{{ q[0] }}" value="4">
+        {{ q[6] }}
+    </label>
+
+</div>
+
+        </div>
+        {% endfor %}
+
+        <div class="quiz-buttons">
+            <button type="button" onclick="nextQuestion()">Next ➡️</button>
+            <button type="submit">Submit Quiz</button>
+        </div>
+
+    </form>
+
+</div>
+
+<!-- JS FIX (IMPORTANT 🔥) -->
+<script>
+let current = 0;
+let questions = document.querySelectorAll(".question");
+
+
+// prevent auto jump
+window.onload = function () {
+    window.scrollTo(0, 0);
+};
+// hide all first
+questions.forEach(q => q.style.display = "none");
+
+// show first question
+if (questions.length > 0) {
+    questions[0].style.display = "block";
+}
+
+// NEXT BUTTON
+function nextQuestion() {
+    if (current < questions.length - 1) {
+        questions[current].style.display = "none";
+        current++;
+        questions[current].style.display = "block";
+    } else {
+        alert("Last question!");
+    }
+}
+
+// TIMER
+let timeLeft = 60;
+let timer = setInterval(function() {
+    timeLeft--;
+    document.getElementById("timer").innerText = timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+        alert("Time up!");
+        document.getElementById("quizForm").submit();
+    }
+}, 1000);
+</script>
+
+{% endblock %}
+
+<style>
+/* OPTIONS FIX */
+.option-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px; /* spacing */
+
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+
+    background: #f4f6f8;
+    border-radius: 8px;
+
+    cursor: pointer;
+    text-align: left;
+}
+
+/* RADIO */
+.option-row input {
+    margin: 0;
+}
+</style>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Profile 👤</h2>
+
+    <p>Username: {{ user }}</p>
+
+    {% if image_exists %}
+<img src="/static/uploads/{{ user }}.jpg?v={{ range(1,1000)|random }}" width="120">
+{% else %}
+<p>No image uploaded</p>
+{% endif %}
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button>Upload</button>
+    </form>
+
+    <form action="/change_password" method="POST">
+        <input type="password" name="old_password" placeholder="Old Password">
+        <input type="password" name="new_password" placeholder="New Password">
+        <button>Change Password</button>
+    </form>
+</div>
+
+{% endblock %}

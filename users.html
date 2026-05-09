@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">👑 Admin Panel</h1>
+
+<!-- SEARCH BAR -->
+<form method="POST" class="search-box">
+    <input type="text" name="search" placeholder="Search users...">
+    <button>Search</button>
+</form>
+
+<table class="admin-table">
+    <tr>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for u in users %}
+    <tr>
+        <td>{{ u[0] }}</td>
+
+        <td>
+            {% if u[1] == 'owner' %}
+                <span class="badge owner">Owner</span>
+            {% elif u[1] == 'admin' %}
+                <span class="badge admin">Admin</span>
+            {% else %}
+                <span class="badge student">Student</span>
+            {% endif %}
+        </td>
+
+        <td>
+
+    {% if u[1] == 'owner' %}
+        <span class="badge owner">Owner</span>
+
+    {% else %}
+
+        {% if role == 'owner' %}
+
+            <a class="btn admin-btn" href="/change_role/{{ u[0] }}/admin">Make Admin</a>
+
+            <a class="btn student-btn" href="/change_role/{{ u[0] }}/student">Make Student</a>
+
+            <a class="btn delete-btn"
+               href="/delete_user/{{ u[0] }}"
+               onclick="return confirm('Are you sure you want to delete this user?')">
+               Delete
+            </a>
+
+        {% else %}
+            <span style="color:gray;">No Access</span>
+        {% endif %}
+
+    {% endif %}
+
+</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="result-box">
+
+    <h1>🎉 Quiz Result</h1>
+
+    <h2>{{ score }} / {{ total }}</h2>
+
+    <div class="progress">
+        <div class="bar" style="width: {{ percentage }}%"></div>
+    </div>
+
+    <h3>{{ percentage }}%</h3>
+
+    {% if percentage >= 80 %}
+        <p class="good">🔥 Excellent!</p>
+    {% elif percentage >= 50 %}
+        <p class="avg">👍 Good Job!</p>
+    {% else %}
+        <p class="bad">😢 Try Again!</p>
+    {% endif %}
+
+    <a href="/home"><button>Go Home</button></a>
+
+</div>
+
+{% endblock %}
+
+<style>
+.result-box {
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+}
+
+.progress {
+    width: 100%;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.bar {
+    height: 20px;
+    background: #2d89ff;
+}
+
+.good { color: green; }
+.avg { color: orange; }
+.bad { color: red; }
+</style>

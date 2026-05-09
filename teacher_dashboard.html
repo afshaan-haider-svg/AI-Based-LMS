@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Teacher Dashboard 🧑‍🏫</h2>
+
+{% for c in courses %}
+<div class="card">
+    <h3>{{ c[1] }}</h3>
+
+    <a href="/course/{{ c[0] }}"><button>Open</button></a>
+    <a href="/check_assignments/{{ c[0] }}"><button>Check Assignments</button></a>
+</div>
+{% endfor %}
+
+{% endblock %}

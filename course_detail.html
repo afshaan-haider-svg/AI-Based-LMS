@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+    <!-- COURSE HEADER -->
+    <div class="course-header">
+        <h1>{{ course[1] }}</h1>
+        <p>{{ course[2] }}</p>
+
+        {% if marks %}
+            <span class="badge">🎯 Marks: {{ marks[0] }}</span>
+        {% else %}
+            <span class="badge gray">Not graded yet</span>
+        {% endif %}
+    </div>
+
+
+    <!-- ADMIN ACTIONS -->
+    {% if role == 'admin' %}
+    <div class="card">
+        <h3>➕ Add Lecture</h3>
+
+        <form action="/add_lecture/{{ course[0] }}" method="POST" enctype="multipart/form-data">
+            <input type="text" name="title" placeholder="Lecture Title" required>
+            <input type="file" name="file">
+            <input type="text" name="video" placeholder="YouTube Link">
+            <button>Add Lecture</button>
+        </form>
+    </div>
+    {% endif %}
+
+
+    <!-- LECTURES -->
+    <h2>📚 Lectures</h2>
+
+    <div class="grid">
+        {% for lec in lectures %}
+        <div class="card">
+            <h4>{{ lec[2] }}</h4>
+
+            {% if lec[3] %}
+                <a href="/static/lectures/{{ lec[3] }}" target="_blank" class="btn">Open File</a>
+            {% endif %}
+
+            {% if lec[4] %}
+                <a href="{{ lec[4] }}" target="_blank" class="btn secondary">Open Link</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <!-- QUIZ -->
+    {% if role == 'admin' %}
+    <div class="card">
+        <h3>➕ Add Quiz</h3>
+        <form method="POST" action="/add_quiz/{{ course[0] }}">
+            <input type="text" name="title" placeholder="Quiz Title"required>
+            <button>Create Quiz</button>
+        </form>
+    </div>
+    {% endif %}
+
+   <h2>📝 Quizzes</h2>
+
+<div class="grid">
+
+    {% for q in quizzes %}
+
+    <div class="card">
+        <h4>{{ q[2] }}</h4>
+
+        {% if role == 'admin' %}
+
+            <a href="/add_questions/{{ q[0] }}" class="btn">
+                ➕ Manage Questions
+            </a>
+
+        {% else %}
+
+            <a href="/quiz/{{ q[0] }}" class="btn">
+                ▶️ Start
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endfor %}   
+
+</div>
+    <!-- ASSIGNMENT ADD -->
+    {% if role == 'admin' %}
+    <div class="card">
+        <h3>📄 Add Assignment</h3>
+
+        <form action="/add_assignment/{{ course[0] }}" method="POST" enctype="multipart/form-data">
+            <input type="text" name="title" placeholder="Assignment Title" required>
+            <input type="file" name="file" required>
+            <button>Add Assignment</button>
+        </form>
+    </div>
+    {% endif %}
+
+
+    <!-- ASSIGNMENTS -->
+    <h2>📄 Assignments</h2>
+
+    <div class="grid">
+        {% for a in assignments %}
+        <div class="card">
+            <h4>{{ a[2] }}</h4>
+
+            {% if a[3] %}
+                <a href="/preview/{{ a[3] }}" target="_blank" class="btn">Open</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <!-- SUBMIT -->
+    {% if role == 'student' and assignment_exists %}
+    <div class="card">
+
+        {% if assignment_submitted %}
+            <p class="success">✅ Submitted</p>
+        {% else %}
+            <h3>Submit Assignment</h3>
+
+            <form action="/submit_assignment/{{ course[0] }}" method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <button>Submit</button>
+            </form>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+
+    <!-- ADMIN CHECK -->
+    {% if role == 'admin' %}
+    <a href="/check_assignments/{{ course[0] }}" class="btn">📂 Check Assignments</a>
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+
+<style>
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* HEADER */
+.course-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.course-header h1 {
+    font-size: 28px;
+}
+
+.badge {
+    background: #2d89ff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.badge.gray {
+    background: gray;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+/* CARD */
+.card {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button, .btn {
+    background: #2d89ff;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.btn.secondary {
+    background: #555;
+}
+
+/* SUCCESS */
+.success {
+    color: green;
+    font-weight: bold;
+}
+
+.card form input {
+    margin-bottom: 8px;
+}
+</style>

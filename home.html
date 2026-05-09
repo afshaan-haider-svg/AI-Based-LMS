@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Welcome {{ user }} 👋</h1>
+
+<div class="card">
+    <a href="/dashboard"><button>Dashboard</button></a>
+</div>
+
+<div class="card">
+    <a href="/courses"><button>Courses</button></a>
+</div>
+
+<div class="card">
+    <a href="/profile"><button>Profile</button></a>
+</div>
+
+{% endblock %}
